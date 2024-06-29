@@ -1,18 +1,18 @@
 "use client";
-import React from "react";
-
-import { motion } from "framer-motion";
+import React, { useEffect } from "react";
+import { animatePageIn } from "./utils/animations";
 
 export default function Template({ children }: { children: React.ReactNode }) {
+  useEffect(() => {
+    animatePageIn();
+  }, []);
   return (
     <>
-      {/* <motion.div
-        initial={{ translateY: 0 }}
-        animate={{ translateY: "-100%" }}
-        transition={{ duration: 1.1, ease: [0.6, 0.01, 0.05, 0.95] }}
-        className="fixed inset-0 z-50 bg-yellow-200"
-      /> */}
-      <motion.div>{children}</motion.div>
+      <div
+        id="transitionLayer"
+        className="fixed inset-0 z-50 min-h-screen bg-neutral-600"
+      />
+      {children}
     </>
   );
 }
