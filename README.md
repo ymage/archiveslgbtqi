@@ -144,7 +144,7 @@ L'image est construite en multi-stage : Node.js compile l'application, puis les 
 Le déploiement est automatisé via GitHub Actions (`.github/workflows/build.yml`) :
 
 - Déclenchement uniquement sur la branche `main` ou les tags de version (`v*`)
-- Build multi-arch de l'image Docker avec les arguments de build pour les variables Sanity (sans lint ni tests)
+- Build de l'image Docker (architecture du runner) avec les arguments de build pour les variables Sanity (sans lint ni tests)
 - Push sur GitHub Container Registry (tags uniquement)
 - Génération d'attestations de build (uniquement pour les releases taguées)
 - Cache Docker via GitHub Actions Cache
