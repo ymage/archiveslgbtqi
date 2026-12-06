@@ -5,7 +5,7 @@ Constats de la revue de documentation (2026-10-25). Le code mort et les dépenda
 ## Incohérences de configuration
 
 - **Orthographe du schéma** : `contentModulde` (champ Sanity) — ne pas « corriger » sans migration des données.
-- **`NEXT_PUBLIC_SITE_URL`** doit être une URL complète (`https://…`) ; aucune validation n'est faite.
+- **`SITE_URL`** doit être une URL complète (`https://…`) ; aucune validation n'est faite.
 - **`sitemap.ts`** : les routes statiques sont listées à la main (`/`, `/agenda`, `/blog`, `/contact`) ; une nouvelle route statique doit y être ajoutée.
 
 ## Qualité et outillage

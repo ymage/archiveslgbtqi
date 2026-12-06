@@ -45,10 +45,9 @@ NEXT_PUBLIC_SANITY_DATASET=production
 
 ```env
 NEXT_PUBLIC_SANITY_API_VERSION=2024-02-28
-NEXT_PUBLIC_SITE_URL=https://exemple.fr
 ```
 
-> `NEXT_PUBLIC_SANITY_API_VERSION` possède une valeur par défaut (`2024-02-28`) ; elle n'est nécessaire que si vous souhaitez cibler une version d'API Sanity différente. `NEXT_PUBLIC_SITE_URL` est l'URL complète du site (avec `https://`), utilisée par `robots.txt` et `sitemap.xml` (défaut : `http://localhost:3000`).
+> `NEXT_PUBLIC_SANITY_API_VERSION` possède une valeur par défaut (`2024-02-28`) ; elle n'est nécessaire que si vous souhaitez cibler une version d'API Sanity différente.
 
 ### Variables d'exécution (requis au démarrage du conteneur)
 
@@ -62,7 +61,10 @@ BREVO_LIST_ID=votre-list-id
 BREVO_DOI_TEMPLATE_ID=votre-template-double-opt-in
 BREVO_DOI_REDIRECT_URL=https://exemple.fr/merci
 CONTACT_RECIPIENT=equipe@exemple.fr
+SITE_URL=https://exemple.fr
 ```
+
+> `SITE_URL` (facultative) est l'URL complète du site (avec `https://`), lue à chaque requête par `robots.txt` et `sitemap.xml` (défaut : `http://localhost:3000`).
 
 > Les formulaires (contact et newsletter) sont limités à 5 envois par heure et par adresse IP, et 100 (contact) ou 200 (newsletter) par heure au total (compteurs en mémoire, par conteneur) ; le formulaire de contact a en plus un champ leurre anti-bot. La limite lit la dernière entrée de `X-Forwarded-For` : le conteneur doit donc se trouver derrière exactement un reverse proxy de confiance. `BREVO_DOI_TEMPLATE_ID` désigne un modèle Brevo de double opt-in (il doit contenir le lien `{{ doubleoptin }}`) ; l'adresse n'est ajoutée à la liste qu'après le clic de confirmation.
 
@@ -115,7 +117,6 @@ Avec les variables de build :
 docker build -f docker/Dockerfile \
   --build-arg NEXT_PUBLIC_SANITY_PROJECT_ID=xxx \
   --build-arg NEXT_PUBLIC_SANITY_DATASET=production \
-  --build-arg NEXT_PUBLIC_SITE_URL=https://exemple.fr \
   -t archives-lgbtqi .
 ```
 
@@ -132,6 +133,7 @@ docker run -p 3000:3000 \
   -e BREVO_DOI_TEMPLATE_ID=xxx \
   -e BREVO_DOI_REDIRECT_URL=https://exemple.fr/merci \
   -e CONTACT_RECIPIENT=equipe@exemple.fr \
+  -e SITE_URL=https://exemple.fr \
   archives-lgbtqi
 ```
 

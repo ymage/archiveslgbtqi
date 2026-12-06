@@ -16,7 +16,7 @@ afterEach(() => {
 
 describe("robots", () => {
   it("allows the site, hides studio and api, points to the sitemap", async () => {
-    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://exemple.fr");
+    vi.stubEnv("SITE_URL", "https://exemple.fr");
     const { default: robots } = await import("@/app/robots");
     const r = robots();
     expect(r.rules[0]).toMatchObject({ userAgent: "*", allow: "/" });
@@ -27,8 +27,8 @@ describe("robots", () => {
     expect(r.host).toBe("https://exemple.fr");
   });
 
-  it("defaults to localhost without NEXT_PUBLIC_SITE_URL", async () => {
-    delete process.env.NEXT_PUBLIC_SITE_URL;
+  it("defaults to localhost without SITE_URL", async () => {
+    delete process.env.SITE_URL;
     const { default: robots } = await import("@/app/robots");
     expect(robots().sitemap).toBe("http://localhost:3000/sitemap.xml");
   });
@@ -36,7 +36,7 @@ describe("robots", () => {
 
 describe("sitemap", () => {
   it("lists static routes and every Sanity page", async () => {
-    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://exemple.fr");
+    vi.stubEnv("SITE_URL", "https://exemple.fr");
     fetchMock.mockResolvedValue([
       { slug: "a-propos", _updatedAt: "2026-01-02T00:00:00Z" },
       { slug: null, _updatedAt: null },
