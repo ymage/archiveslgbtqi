@@ -166,7 +166,7 @@ Voir [CHANGELOG.md](./CHANGELOG.md) pour l'historique des modifications.
 Le changelog est généré par [git-cliff](https://git-cliff.org/) à partir des commits [Conventional Commits](https://www.conventionalcommits.org) avec une configuration `cliff.toml` qui n'est plus versionnée dans ce dépôt :
 
 - La configuration git-cliff et le script de release `tagme.sh` sont maintenus hors du dépôt ; les auteurs sont déduits de `git log`.
-- `.tagme-authors.json` est le fichier de correspondance des auteurs lu par `tagme.sh` ; il est vide (`{}`) par défaut.
+- `.tagme-authors.json` est le fichier local de correspondance des auteurs lu par `tagme.sh` ; il est ignoré par git (il contient des adresses e-mail).
 - Les commits des bots (renovate, dependabot, forgejo) et les types `chore(cleanup)`, `chore(typo)`, `chore(version)`, etc. sont exclus du changelog **et** du calcul de version.
 - Tant que le projet est en 0.x, un changement incompatible incrémente la version mineure (`breaking_always_bump_major = false`).
 

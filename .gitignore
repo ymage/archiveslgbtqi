@@ -47,3 +47,6 @@ README-copy.md
 .planning/
 /test-results/
 /playwright-report/
+
+# release script author map (local, contains email addresses)
+/.tagme-authors.json
