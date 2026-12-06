@@ -147,7 +147,6 @@ Le déploiement est automatisé via GitHub Actions (`.github/workflows/build.yml
 - Build multi-arch de l'image Docker avec les arguments de build pour les variables Sanity (sans lint ni tests)
 - Push sur GitHub Container Registry (tags uniquement)
 - Génération d'attestations de build (uniquement pour les releases taguées)
-- Nettoyage automatique des anciennes images (uniquement pour les releases taguées)
 - Cache Docker via GitHub Actions Cache
 
 ## Outils de développement

@@ -14,7 +14,7 @@ Le déploiement se fait par conteneur. Le build ne doit pas dépendre de l'envir
 - Contexte de build restreint par `.dockerignore` : `.git`, `.github`, `docs/`, `tests/`, `node_modules`, `.next`, `.env*` et `*.md` ne sont pas envoyés au démon Docker.
 - `npm prune --omit=dev` puis copie de `.next`, `node_modules` et `next.config.js` dans l'image finale.
 - Utilisateur non-root `app` (UID/GID 10001), `HOST`/`PORT` lus par `docker/docker-entrypoint.sh` (`npx next start`).
-- CI GitHub Actions (`.github/workflows/build.yml`) : build multi-arch sur `main` et sur les tags `v*` ; push GHCR, attestation de provenance et purge des anciennes images **uniquement pour les tags**.
+- CI GitHub Actions (`.github/workflows/build.yml`) : build multi-arch sur `main` et sur les tags `v*` ; push GHCR et attestation de provenance **uniquement pour les tags**. Pas de purge automatique des anciennes images.
 - En-têtes de sécurité (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`) définis dans `next.config.js`.
 
 ## Conséquences
