@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
+## [0.1.17](https://github.com/ymage/archiveslgbtqi/compare/v0.1.16..v0.1.17) - 2026-12-06
+
+### 🚜 Refactor
+
+- *(seo)* Read SITE_URL at runtime for robots.txt and sitemap - ([a7f9e4b](https://github.com/ymage/archiveslgbtqi/commit/a7f9e4bb9015b14a0f0973cbf154f943dc2d6e83)) by @ymage
+
+### 📚 Documentation
+
+- Note that cliff.toml is no longer versioned - ([a9a85b5](https://github.com/ymage/archiveslgbtqi/commit/a9a85b5085491ea0ba4a49a0cc48e8d743226850)) by @ymage
+
+### 📊 Commit Statistics
+
+- 2 commit(s) contributed to the release.
+- 0 day(s) passed between the first and last commit.
+- 2 commit(s) parsed as conventional.
+- 0 linked issue(s) detected in commits.
+- 41 day(s) passed between releases.
+
 ## [0.1.16](https://github.com/ymage/archiveslgbtqi/compare/v0.1.15..v0.1.16) - 2026-10-26
 
 ### 🐞 Bug Fixes
