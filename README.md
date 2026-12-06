@@ -141,7 +141,11 @@ L'image est construite en multi-stage : Node.js compile l'application, puis les 
 
 ## CI/CD
 
-Le déploiement est automatisé via GitHub Actions (`.github/workflows/build.yml`) :
+Deux workflows GitHub Actions :
+
+**Tests** (`.github/workflows/test.yml`, sur chaque pull request, jeton en lecture seule) : `npm run lint`, `npx tsc --noEmit`, `npm run test:coverage`, `npm audit --omit=dev --audit-level=critical`.
+
+**Build et publication** (`.github/workflows/build.yml`) :
 
 - Déclenchement uniquement sur la branche `main` ou les tags de version (`v*`)
 - Build de l'image Docker (architecture du runner) avec les arguments de build pour les variables Sanity (sans lint ni tests)

@@ -27,3 +27,5 @@ Le déploiement se fait par conteneur. Le build ne doit pas dépendre de l'envir
 ## Mise à jour 2026-12-06
 
 Le workflow `build.yml` ne définit pas `platforms:` : l'image est construite pour l'architecture du runner uniquement, et non en multi-arch comme indiqué dans la décision ci-dessus.
+
+La consigne « La CI ne lance ni lint, ni tests » vise `build.yml` seul : `test.yml` exécute lint, `tsc`, les tests avec couverture et `npm audit` sur chaque pull request.
