@@ -26,11 +26,13 @@ Documentation technique détaillée (architecture, pile, conventions, ADR) : [`d
 
 ```bash
 npm clean-install
+cp .env.example .env   # puis renseigner les valeurs (voir Configuration)
+npm run dev            # lance d'abord typegen : accès réseau à Sanity requis
 ```
 
 ## Configuration
 
-Créer un fichier `.env` à la racine avec les variables suivantes :
+Le fichier [`.env.example`](./.env.example) liste les variables (sans valeurs). Copier-le en `.env` à la racine et renseigner :
 
 ### Variables de build (requis pour `npm run build` et le build Docker)
 
@@ -141,10 +143,14 @@ L'image est construite en multi-stage : Node.js compile l'application, puis les 
 
 ## CI/CD
 
-Le déploiement est automatisé via GitHub Actions (`.github/workflows/build.yml`) :
+Deux workflows GitHub Actions :
+
+**Tests** (`.github/workflows/test.yml`, sur chaque pull request, jeton en lecture seule) : `npm run lint`, `npx tsc --noEmit`, `npm run test:coverage`, `npm audit --omit=dev --audit-level=critical`.
+
+**Build et publication** (`.github/workflows/build.yml`) :
 
 - Déclenchement uniquement sur la branche `main` ou les tags de version (`v*`)
-- Build multi-arch de l'image Docker avec les arguments de build pour les variables Sanity (sans lint ni tests)
+- Build de l'image Docker (architecture du runner) avec les arguments de build pour les variables Sanity (sans lint ni tests)
 - Push sur GitHub Container Registry (tags uniquement)
 - Génération d'attestations de build (uniquement pour les releases taguées)
 - Cache Docker via GitHub Actions Cache
@@ -160,7 +166,7 @@ Voir [CHANGELOG.md](./CHANGELOG.md) pour l'historique des modifications.
 Le changelog est généré par [git-cliff](https://git-cliff.org/) à partir des commits [Conventional Commits](https://www.conventionalcommits.org) avec une configuration `cliff.toml` qui n'est plus versionnée dans ce dépôt :
 
 - La configuration git-cliff et le script de release `tagme.sh` sont maintenus hors du dépôt ; les auteurs sont déduits de `git log`.
-- `.tagme-authors.json` est le fichier de correspondance des auteurs lu par `tagme.sh` ; il est vide (`{}`) par défaut.
+- `.tagme-authors.json` est le fichier local de correspondance des auteurs lu par `tagme.sh` ; il est ignoré par git (il contient des adresses e-mail).
 - Les commits des bots (renovate, dependabot, forgejo) et les types `chore(cleanup)`, `chore(typo)`, `chore(version)`, etc. sont exclus du changelog **et** du calcul de version.
 - Tant que le projet est en 0.x, un changement incompatible incrémente la version mineure (`breaking_always_bump_major = false`).
 

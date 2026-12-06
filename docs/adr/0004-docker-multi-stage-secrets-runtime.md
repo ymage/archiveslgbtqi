@@ -23,3 +23,9 @@ Le déploiement se fait par conteneur. Le build ne doit pas dépendre de l'envir
 - `next.config.js` doit conserver ce nom (copié explicitement par le Dockerfile).
 - Le build d'image sur `main` valide la compilation sans publier.
 - La CI ne lance ni lint, ni tests (voir [known-issues.md](../known-issues.md)).
+
+## Mise à jour 2026-12-06
+
+Le workflow `build.yml` ne définit pas `platforms:` : l'image est construite pour l'architecture du runner uniquement, et non en multi-arch comme indiqué dans la décision ci-dessus.
+
+La consigne « La CI ne lance ni lint, ni tests » vise `build.yml` seul : `test.yml` exécute lint, `tsc`, les tests avec couverture et `npm audit` sur chaque pull request.

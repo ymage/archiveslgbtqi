@@ -17,3 +17,8 @@ Le projet n'avait aucun test.
 
 - Les tests e2e exigent les variables Sanity et un accès réseau.
 - Couverture volontairement ciblée : pas de test des requêtes GROQ, de la Server Action `sendEmail` ni du Studio. Pas d'exécution en CI.
+
+## Mise à jour 2026-12-06
+
+- `test.yml` exécute lint, `tsc` et `npm run test:coverage` sur chaque pull request : les tests unitaires sont donc exécutés en CI. Les tests e2e ne le sont toujours pas.
+- `tests/e2e/` contient deux fichiers, `smoke.spec.ts` et `flows.spec.ts`.
