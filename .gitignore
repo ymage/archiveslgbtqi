@@ -50,3 +50,6 @@ README-copy.md
 
 # release script author map (local, contains email addresses)
 /.tagme-authors.json
+
+# audit reports (local)
+/audits/
