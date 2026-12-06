@@ -26,11 +26,13 @@ Documentation technique détaillée (architecture, pile, conventions, ADR) : [`d
 
 ```bash
 npm clean-install
+cp .env.example .env   # puis renseigner les valeurs (voir Configuration)
+npm run dev            # lance d'abord typegen : accès réseau à Sanity requis
 ```
 
 ## Configuration
 
-Créer un fichier `.env` à la racine avec les variables suivantes :
+Le fichier [`.env.example`](./.env.example) liste les variables (sans valeurs). Copier-le en `.env` à la racine et renseigner :
 
 ### Variables de build (requis pour `npm run build` et le build Docker)
 
