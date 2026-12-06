@@ -51,7 +51,7 @@
 
 - Branches courtes dédiées (`chore/…`, `fix/…`, `docs/…`) fusionnées dans `main`.
 - Commits : [Conventional Commits](https://www.conventionalcommits.org) (`feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `ci`, `build`), portée entre parenthèses (`fix(contact): …`).
-- Les types exclus du changelog (`chore(cleanup)`, `chore(typo)`, `chore(version)`…) sont listés dans `cliff.toml`.
+- Les types exclus du changelog (`chore(cleanup)`, `chore(typo)`, `chore(version)`…) sont définis dans la configuration git-cliff, maintenue hors du dépôt.
 - Les versions sont créées par le script de release (non versionné) ; ne pas éditer `CHANGELOG.md` à la main.
 
 ## Documentation
