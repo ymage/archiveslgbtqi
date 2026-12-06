@@ -23,6 +23,7 @@ ARG NEXT_PUBLIC_SANITY_PROJECT_ID
 ENV NEXT_PUBLIC_SANITY_DATASET=$NEXT_PUBLIC_SANITY_DATASET
 ENV NEXT_PUBLIC_SANITY_PROJECT_ID=$NEXT_PUBLIC_SANITY_PROJECT_ID
 
+RUN npx sanity telemetry disable
 RUN npm run build
 RUN npm prune --omit=dev
 RUN mkdir -p /app && cp -r .next node_modules next.config.js /app/
